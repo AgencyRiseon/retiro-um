@@ -91,6 +91,17 @@ describe("distribuição dos 70 números", () => {
   });
 });
 
+describe("compatibilidade com a API do Supabase", () => {
+  it("nenhuma função faz UPDATE ou DELETE sem WHERE (a extensão safeupdate recusa)", async () => {
+    const funcoes = await dono<{ nome: string; prosrc: string }>(
+      "select p.proname as nome, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public','privado')");
+    expect(funcoes.length).toBeGreaterThan(20);
+    const semWhere = funcoes.flatMap((f) => (f.prosrc.match(/(update|delete from)\s+(public|privado)\.[^;]*;/gi) ?? [])
+      .filter((c) => !/\bwhere\b/i.test(c)).map((c) => `${f.nome}: ${c}`));
+    expect(semWhere).toEqual([]);
+  });
+});
+
 describe("convites", () => {
   it("não funciona duas vezes", async () => {
     await expect(ativar(p1.token, "outro@exemplo.com")).rejects.toThrow(/CONVITE_USADO/);

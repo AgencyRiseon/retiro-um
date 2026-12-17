@@ -24,6 +24,8 @@ const MENSAGENS: Record<string, string> = {
   CONVITE_USADO: "Este convite já foi utilizado. Entre com seu e-mail e senha.",
   CONVITE_REVOGADO: "Este convite foi cancelado. Peça um novo à organização.",
   CONVITE_EXPIRADO: "Este convite venceu. Peça um novo à organização.",
+  INSCRICAO_NAO_PENDENTE: "Esta inscrição já foi aprovada ou recusada. Atualize a página.",
+  INSCRICOES_LIMITE: "Recebemos muitas inscrições agora. Tente de novo mais tarde.",
   participantes_sem_repeticao: "Já existe um participante com este nome, telefone e data de nascimento.",
   vendas_uma_ativa_por_numero: "Este número já foi vendido. Escolha outro.",
 };

@@ -6,7 +6,7 @@ Gestão de participantes e números. Next.js 16, Supabase (PostgreSQL + Auth) e 
 
 Você precisa de Node.js 22 ou mais novo e de um projeto Supabase só para o RETiro UM.
 
-1. **Banco.** No Supabase, abra *SQL Editor*, cole todo o conteúdo de `supabase/migrations/20261216000001_estrutura.sql` e execute uma única vez.
+1. **Banco.** No Supabase, abra *SQL Editor* e execute uma única vez, em ordem, cada arquivo de `supabase/migrations/`.
 2. **Autenticação.** No menu *Authentication* do Supabase:
    - desative a opção que permite novos cadastros (*Allow new users to sign up*);
    - em *URL Configuration*, defina *Site URL* com o endereço do site e inclua `https://SEU-SITE/auth/confirmar` em *Redirect URLs*;
@@ -38,7 +38,7 @@ Você precisa de Node.js 22 ou mais novo e de um projeto Supabase só para o RET
 
 ## Tabelas
 
-`perfis` (usuários), `participantes`, `convites`, `numeros`, `compradores`, `vendas`, `auditoria`, `configuracoes` e `privado.numeracao` (último número distribuído).
+`perfis` (usuários), `inscricoes` (pedidos feitos pelo site), `participantes`, `convites`, `numeros`, `compradores`, `vendas`, `auditoria`, `configuracoes` e `privado.numeracao` (último número distribuído).
 
 ## Como as regras são garantidas
 

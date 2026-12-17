@@ -11,7 +11,7 @@ type Registro = { id: number; ocorrido_em: string; acao: string; detalhes: Recor
 const ACOES: Record<string, string> = {
   participante_cadastrado: "Cadastrou participante", participante_editado: "Editou participante", participante_bloqueado: "Bloqueou participante",
   participante_reativado: "Reativou participante", convite_gerado: "Gerou convite", convite_revogado: "Revogou convite", conta_ativada: "Ativou a conta",
-  venda_cancelada: "Cancelou venda", configuracoes_salvas: "Salvou configurações", campanha_liberada: "Liberou a campanha", campanha_pausada: "Pausou registros",
+  inscricao_recusada: "Recusou inscrição", venda_cancelada: "Cancelou venda", configuracoes_salvas: "Salvou configurações", campanha_liberada: "Liberou a campanha", campanha_pausada: "Pausou registros",
   campanha_retomada: "Retomou registros", relatorio_exportado: "Exportou relatório", admin_criado: "Conta de administrador criada",
 };
 function descrever(r: Registro) {

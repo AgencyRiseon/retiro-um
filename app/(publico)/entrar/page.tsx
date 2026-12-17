@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { FormEntrar } from "@/componentes/conta";
 import { Quadro } from "@/componentes/quadro";
@@ -19,7 +20,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
     <Quadro titulo="Entrar">
       {aviso && <p role="status" className="mb-4 rounded-md bg-folha px-3 py-2 text-sm font-semibold text-mata">{aviso}</p>}
       <FormEntrar />
-      <p className="mt-5 border-t border-kraft pt-4 text-sm text-terra">Primeiro acesso? Use o link de convite que a organização enviou para você.</p>
+      <p className="mt-5 border-t border-kraft pt-4 text-sm text-terra">Primeiro acesso? Use o link de convite que a organização enviou para você. Ainda não se inscreveu? <Link className="link" href="/inscricao">Faça sua inscrição</Link>.</p>
     </Quadro>
   );
 }

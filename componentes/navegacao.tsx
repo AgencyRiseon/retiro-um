@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumn, FileSpreadsheet, Grid3x3, LayoutGrid, Menu, ReceiptText, Settings, ShoppingBag, Users, X } from "lucide-react";
+import { ChartColumn, ClipboardList, FileSpreadsheet, Grid3x3, LayoutGrid, Menu, ReceiptText, Settings, ShoppingBag, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,12 +22,12 @@ export function AbasCentral() {
 }
 
 const ADMIN = [
-  ["/adm", "Dashboard", ChartColumn], ["/adm/participantes", "Participantes", Users], ["/adm/numeros", "Números", Grid3x3],
+  ["/adm", "Dashboard", ChartColumn], ["/adm/inscricoes", "Inscrições", ClipboardList], ["/adm/participantes", "Participantes", Users], ["/adm/numeros", "Números", Grid3x3],
   ["/adm/vendas", "Vendas", ReceiptText], ["/adm/compradores", "Compradores", ShoppingBag],
   ["/adm/relatorios", "Relatórios", FileSpreadsheet], ["/adm/configuracoes", "Configurações", Settings],
 ] as const;
 
-export function MenuAdmin({ logo, rodape }: { logo: React.ReactNode; rodape: React.ReactNode }) {
+export function MenuAdmin({ logo, rodape, inscricoes }: { inscricoes: number; logo: React.ReactNode; rodape: React.ReactNode }) {
   const aqui = usePathname();
   const [aberto, setAberto] = useState(false);
   return (
@@ -46,6 +46,9 @@ export function MenuAdmin({ logo, rodape }: { logo: React.ReactNode; rodape: Rea
               <Link key={href} href={href} onClick={() => setAberto(false)} aria-current={ativo ? "page" : undefined}
                 className={`flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-semibold ${ativo ? "bg-sol text-marrom" : "hover:bg-white/10"}`}>
                 <Icone size={18} aria-hidden />{rotulo}
+                {href === "/adm/inscricoes" && inscricoes > 0 && (
+                  <span className="ml-auto rounded-full bg-laranja px-2 py-0.5 text-xs text-white">{inscricoes}<span className="sr-only"> esperando</span></span>
+                )}
               </Link>
             );
           })}

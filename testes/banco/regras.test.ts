@@ -112,6 +112,46 @@ describe("convites", () => {
   });
 });
 
+describe("inscrições", () => {
+  const inscrever = (nome: string) => como("service_role", null,
+    "select servidor_registrar_inscricao($1,'11977776666','Rua B, 20, Centro','Pai Inscrito','Mãe Inscrita')", [nome]);
+  const idDe = async (nome: string) => (await dono<{ id: string }>("select id from inscricoes where nome=$1 and situacao='pendente'", [nome]))[0].id;
+  const aprovar = (id: string, nome: string, token = randomUUID() as string) => admin<{ participante_id: string; primeiro_numero: number; ultimo_numero: number }>(
+    "select * from admin_aprovar_inscricao($1,$2,'11977776666','Rua B, 20, Centro','Pai Inscrito','Mãe Inscrita','2006-05-04',$3,$4)", [id, nome, randomUUID(), hash(token)]);
+
+  it("pedido não gasta números, repetição não duplica e só o administrador lê", async () => {
+    const antes = await dono("select ultimo_numero from privado.numeracao");
+    await inscrever("Ana Inscrita");
+    await inscrever("ANA inscrita");
+    expect(await dono("select ultimo_numero from privado.numeracao")).toEqual(antes);
+    expect(await admin("select nome, situacao from inscricoes")).toEqual([{ nome: "Ana Inscrita", situacao: "pendente" }]);
+    expect(await como("authenticated", u1, "select 1 from inscricoes")).toEqual([]);
+    for (const papel of ["anon", "authenticated"] as const)
+      await expect(como(papel, u1, "select servidor_registrar_inscricao('a','a','a','a','a')")).rejects.toThrow(/permission denied/);
+  });
+  it("aprovar gera 70 números e convite válido, uma única vez", async () => {
+    const id = await idDe("Ana Inscrita"), token = randomUUID();
+    const [r] = await aprovar(id, "Ana Inscrita", token);
+    expect(r.ultimo_numero - r.primeiro_numero).toBe(69);
+    expect(await dono("select situacao, participante_id, decidida_por from inscricoes where id=$1", [id]))
+      .toEqual([{ situacao: "aprovada", participante_id: r.participante_id, decidida_por: ADMIN }]);
+    expect((await como("service_role", null, "select situacao from servidor_consultar_convite($1)", [hash(token)]))[0]).toEqual({ situacao: "valido" });
+    await expect(aprovar(id, "Ana Inscrita")).rejects.toThrow(/INSCRICAO_NAO_PENDENTE/);
+  });
+  it("recusada não pode ser aprovada, e a pessoa pode se inscrever de novo", async () => {
+    await inscrever("Beto Inscrito");
+    const id = await idDe("Beto Inscrito");
+    await admin("select admin_recusar_inscricao($1)", [id]);
+    await expect(aprovar(id, "Beto Inscrito")).rejects.toThrow(/INSCRICAO_NAO_PENDENTE/);
+    await inscrever("Beto Inscrito");
+    expect(await idDe("Beto Inscrito")).not.toBe(id);
+  });
+  it("freia envio em massa", async () => {
+    await dono("insert into inscricoes (nome,telefone,endereco,nome_pai,nome_mae,situacao,decidida_em) select 'Robô '||g,'11900000000','Rua C, 1','Pai','Mãe','recusada',now() from generate_series(1,200) g");
+    await expect(inscrever("Mais Uma")).rejects.toThrow(/INSCRICOES_LIMITE/);
+  });
+});
+
 describe("vendas", () => {
   it("registra, atualiza indicadores e recusa a segunda venda", async () => {
     await vender(u1, 7);
@@ -144,7 +184,7 @@ describe("vendas", () => {
 });
 
 describe("isolamento e permissões", () => {
-  const tabelas = ["perfis", "participantes", "numeros", "compradores", "vendas", "convites", "auditoria", "configuracoes",
+  const tabelas = ["perfis", "participantes", "numeros", "compradores", "vendas", "convites", "auditoria", "configuracoes", "inscricoes",
     "vw_participantes", "vw_vendas", "vw_numeros", "vw_compradores", "vw_vendas_por_dia", "vw_auditoria"];
   it("participante só enxerga os próprios registros", async () => {
     await vender(u2, 71, "Cliente da Maria");
@@ -159,7 +199,7 @@ describe("isolamento e permissões", () => {
     expect(await como("anon", null, "select modo from info_publica()")).toEqual([{ modo: "teste" }]);
   });
   it("ninguém escreve direto nas tabelas, nem o admin", async () => {
-    for (const uid of [u1, ADMIN]) for (const t of tabelas.slice(0, 8)) {
+    for (const uid of [u1, ADMIN]) for (const t of tabelas.slice(0, 9)) {
       await expect(como("authenticated", uid, `delete from ${t}`), t).rejects.toThrow(/permission denied/);
     }
     await expect(como("authenticated", u1, "update perfis set papel='admin'")).rejects.toThrow(/permission denied/);
@@ -167,7 +207,8 @@ describe("isolamento e permissões", () => {
   it("participante não executa nenhuma função administrativa", async () => {
     const chamadas = ["admin_indicadores()", "admin_definir_bloqueio(gen_random_uuid(),true)", "admin_revogar_convite(gen_random_uuid())",
       "admin_gerar_convite(gen_random_uuid(),gen_random_uuid(),'x')", "admin_salvar_configuracoes('','','','',7)", "admin_liberar_campanha('abc','abc')",
-      "admin_pausar_campanha(true)", "admin_registrar_exportacao('x',1)", "admin_editar_participante(gen_random_uuid(),'a','a','a','a','a','2000-01-01')",
+      "admin_pausar_campanha(true)", "admin_recusar_inscricao(gen_random_uuid())",
+      "admin_aprovar_inscricao(gen_random_uuid(),'a','a','a','a','a','2000-01-01',gen_random_uuid(),'a')", "admin_registrar_exportacao('x',1)", "admin_editar_participante(gen_random_uuid(),'a','a','a','a','a','2000-01-01')",
       "admin_cadastrar_participante('a','a','a','a','a','2000-01-01',gen_random_uuid(),'a')"];
     for (const c of chamadas) await expect(como("authenticated", u1, `select ${c}`), c).rejects.toThrow(/SEM_PERMISSAO/);
   });

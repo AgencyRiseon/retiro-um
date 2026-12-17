@@ -26,6 +26,8 @@ export const esquemaParticipante = z.object({
   nome_mae: texto("o nome da mãe"),
   data_nascimento: nascimento,
 });
+/** A data de nascimento é completada pelo administrador na aprovação. */
+export const esquemaInscricao = esquemaParticipante.omit({ data_nascimento: true });
 export const esquemaComprador = z.object({ nome: nomeCompleto("o nome completo"), telefone, email });
 export const esquemaEntrar = z.object({ email, senha: z.string().min(1, "Informe a senha.") });
 export const esquemaEmail = z.object({ email });

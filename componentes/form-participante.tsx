@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { cadastrarParticipante, editarParticipante, type DadosCadastro } from "@/lib/acoes/admin";
+import { aprovarInscricao, cadastrarParticipante, editarParticipante, type DadosCadastro } from "@/lib/acoes/admin";
 import { numero4, telefone } from "@/lib/formato";
 import { useAviso } from "./avisos";
 import { PainelConvite } from "./convite";
@@ -11,11 +11,11 @@ import { BotaoEnviar, Campo, ErroGeral } from "./formulario";
 
 export type DadosFicha = { nome: string; telefone: string; endereco: string; nome_pai: string; nome_mae: string; data_nascimento: string };
 
-function Campos({ erros, d }: { erros: Record<string, string>; d?: DadosFicha }) {
+function Campos({ erros, d }: { erros: Record<string, string>; d?: Partial<DadosFicha> }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <Campo className="sm:col-span-2" nome="nome" rotulo="Nome completo" autoComplete="off" autoCapitalize="words" erro={erros.nome} defaultValue={d?.nome} />
-      <Campo nome="telefone" rotulo="Telefone" type="tel" inputMode="tel" autoComplete="off" placeholder="(11) 98765-4321" erro={erros.telefone} defaultValue={d && telefone(d.telefone)} />
+      <Campo nome="telefone" rotulo="Telefone" type="tel" inputMode="tel" autoComplete="off" placeholder="(11) 98765-4321" erro={erros.telefone} defaultValue={d?.telefone && telefone(d.telefone)} />
       <Campo nome="data_nascimento" rotulo="Data de nascimento" type="date" min="1900-01-01" erro={erros.data_nascimento} defaultValue={d?.data_nascimento} />
       <Campo className="sm:col-span-2" nome="endereco" rotulo="Endereço completo" autoComplete="off" placeholder="Rua, número, bairro, cidade e CEP" erro={erros.endereco} defaultValue={d?.endereco} />
       <Campo nome="nome_pai" rotulo="Nome do pai" autoComplete="off" autoCapitalize="words" erro={erros.nome_pai} defaultValue={d?.nome_pai} />
@@ -24,8 +24,10 @@ function Campos({ erros, d }: { erros: Record<string, string>; d?: DadosFicha })
   );
 }
 
-export function FormCadastro() {
-  const { estado, erros, enviando, enviar, limpar } = useEnvio<DadosCadastro>(cadastrarParticipante);
+type Inscricao = { id: string; dados: Omit<DadosFicha, "data_nascimento"> };
+
+export function FormCadastro({ inscricao }: { inscricao?: Inscricao }) {
+  const { estado, erros, enviando, enviar, limpar } = useEnvio<DadosCadastro>(inscricao ? aprovarInscricao.bind(null, inscricao.id) : cadastrarParticipante);
   if (estado?.ok && estado.dados) {
     const d = estado.dados;
     return (
@@ -34,7 +36,9 @@ export function FormCadastro() {
         <p className="mb-5 mt-1">{d.nome} recebeu os números <b>{numero4(d.primeiro)}</b> a <b>{numero4(d.ultimo)}</b>.</p>
         <PainelConvite dados={d} />
         <div className="mt-5 flex flex-wrap gap-2 border-t border-kraft pt-4">
-          <button type="button" className="botao botao-secundario" onClick={limpar}>Cadastrar outro</button>
+          {inscricao
+            ? <Link href="/adm/inscricoes" className="botao botao-secundario">Voltar às inscrições</Link>
+            : <button type="button" className="botao botao-secundario" onClick={limpar}>Cadastrar outro</button>}
           <Link href={`/adm/participantes/${d.participanteId}`} className="botao botao-secundario">Ver participante</Link>
         </div>
       </div>
@@ -43,9 +47,10 @@ export function FormCadastro() {
   return (
     <form onSubmit={enviar} noValidate className="painel grid max-w-2xl gap-5 p-5">
       <ErroGeral texto={estado && !estado.ok ? estado.mensagem : undefined} />
-      <Campos erros={erros} />
-      <p className="text-sm text-terra">Ao cadastrar, o sistema reserva os próximos 70 números e cria o convite de ativação.</p>
-      <div><BotaoEnviar ocupado={enviando} enviando="Cadastrando">Cadastrar participante</BotaoEnviar></div>
+      {inscricao && <p>Confira os dados e informe a data de nascimento, que não é pedida na inscrição.</p>}
+      <Campos erros={erros} d={inscricao?.dados} />
+      <p className="text-sm text-terra">Ao {inscricao ? "aprovar" : "cadastrar"}, o sistema reserva os próximos 70 números e cria o convite de ativação.</p>
+      <div><BotaoEnviar ocupado={enviando} enviando="Cadastrando">{inscricao ? "Aprovar e cadastrar" : "Cadastrar participante"}</BotaoEnviar></div>
     </form>
   );
 }

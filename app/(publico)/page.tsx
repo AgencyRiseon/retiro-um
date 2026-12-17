@@ -30,22 +30,39 @@ export default async function Inicio() {
       {info && <FaixaModo modo={info.modo} />}
       <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Logo largura={120} />
-        <Link href={destino} className="botao botao-principal">{perfil ? "Abrir meu painel" : "Acessar minha central"}</Link>
+        {perfil
+          ? <Link href={destino} className="botao botao-principal">Abrir meu painel</Link>
+          : <Link href="/inscricao" className="botao botao-principal">Fazer inscrição</Link>}
       </header>
 
-      <picture>
-        <source media="(max-width: 639px)" srcSet="/arte/banner-celular.webp" width={1280} height={1008} />
-        <img src="/arte/banner.webp" width={1920} height={1080} fetchPriority="high" className="w-full h-auto"
-          alt="Arte do Retiro UM: barraca laranja entre pinheiros, fogueira, girassóis e bordados de acampamento. Em fevereiro." />
-      </picture>
+      <main className="mx-auto max-w-7xl px-4 pb-12">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_26rem] lg:gap-8">
+          <section id="entrar" aria-labelledby="acesso" className="selo lg:order-2"><div className="px-2 py-3 sm:px-4">
+            <h2 id="acesso" className="mb-4 text-2xl">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Acesso dos participantes"}</h2>
+            {perfil ? <Link href={destino} className="botao botao-principal w-full">Abrir meu painel</Link> : <>
+              <FormEntrar />
+              <p className="mt-3 text-sm text-terra">Primeiro acesso? Use o link de convite que a organização enviou para você.</p>
+              <div className="mt-4 border-t border-kraft pt-4">
+                <p className="mb-2 font-semibold">Ainda não se inscreveu?</p>
+                <Link href="/inscricao" className="botao botao-secundario w-full">Fazer inscrição</Link>
+              </div>
+            </>}
+          </div></section>
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/arte/banner-celular.webp" width={1280} height={1008} />
+            <img src="/arte/banner.webp" width={1920} height={1080} fetchPriority="high" className="h-auto w-full rounded-lg"
+              alt="Arte do Retiro UM: barraca laranja entre pinheiros, fogueira, girassóis e bordados de acampamento. Em fevereiro." />
+          </picture>
+        </div>
 
-      <main className="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-[1fr_26rem] md:gap-14 md:py-16">
-        <section>
-          <h1 className="text-3xl sm:text-4xl">Barraca, fogueira e um só encontro</h1>
-          <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">
-            {info?.apresentacao || "O RETiro UM acontece em fevereiro. Cada participante cadastrado pela organização recebe uma cartela com 70 números e acompanha por aqui o seu progresso."}
-          </p>
-          <dl className="mt-8 grid gap-5">
+        <section className="mt-10 grid gap-8 md:grid-cols-[1.5fr_1fr] md:gap-14">
+          <div>
+            <h1 className="text-3xl sm:text-4xl">Barraca, fogueira e um só encontro</h1>
+            <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">
+              {info?.apresentacao || "O RETiro UM acontece em fevereiro. Cada participante cadastrado pela organização recebe uma cartela com 70 números e acompanha por aqui o seu progresso."}
+            </p>
+          </div>
+          <dl className="grid content-start gap-5">
             {itens.map(({ rotulo, valor, Icone }) => (
               <div key={rotulo} className="flex gap-3">
                 <Icone size={24} className="mt-0.5 shrink-0 text-brasa" aria-hidden />
@@ -54,13 +71,6 @@ export default async function Inicio() {
             ))}
           </dl>
         </section>
-        <section id="entrar" className="selo scroll-mt-4 self-start"><div className="px-2 py-3 sm:px-4">
-          <h2 className="mb-4 text-2xl">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Já sou participante"}</h2>
-          {perfil ? <Link href={destino} className="botao botao-principal w-full">Abrir meu painel</Link> : <>
-            <FormEntrar />
-            <p className="mt-4 border-t border-kraft pt-4 text-sm text-terra">Primeiro acesso? Use o link de convite que a organização enviou para você.</p>
-          </>}
-        </div></section>
       </main>
     </div>
   );

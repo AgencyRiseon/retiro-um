@@ -12,10 +12,13 @@ export const dynamic = "force-dynamic";
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { perfil, supabase } = await exigirAdmin();
-  const { data } = await supabase.from("configuracoes").select("modo").maybeSingle<{ modo: string }>();
+  const [{ data }, { count }] = await Promise.all([
+    supabase.from("configuracoes").select("modo").maybeSingle<{ modo: string }>(),
+    supabase.from("inscricoes").select("id", { count: "exact", head: true }).eq("situacao", "pendente"),
+  ]);
   return (
     <div className="md:flex">
-      <MenuAdmin logo={<Logo largura={140} className="w-28 md:w-40 h-auto" />} rodape={
+      <MenuAdmin inscricoes={count ?? 0} logo={<Logo largura={140} className="w-28 md:w-40 h-auto" />} rodape={
         <form action={sair} className="border-t border-white/20 pt-3">
           <p className="truncate px-3 pb-1 text-sm text-kraft">{perfil.nome}</p>
           <button className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-semibold hover:bg-white/10"><LogOut size={18} aria-hidden />Sair</button>

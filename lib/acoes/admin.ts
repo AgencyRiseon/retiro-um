@@ -13,12 +13,20 @@ const campos = (f: FormData) => Object.fromEntries(f);
 export type DadosConvite = { participanteId: string; nome: string; telefone: string; link: string; expiraEm: string };
 export type DadosCadastro = DadosConvite & { primeiro: number; ultimo: number };
 
-export async function cadastrarParticipante(_: Resultado<DadosCadastro> | null, form: FormData): Promise<Resultado<DadosCadastro>> {
+export async function cadastrarParticipante(_: Resultado<DadosCadastro> | null, form: FormData) {
+  return cadastrar(form);
+}
+/** Cadastra com os dados conferidos pelo administrador e encerra a inscrição. */
+export async function aprovarInscricao(id: string, _: Resultado<DadosCadastro> | null, form: FormData) {
+  return cadastrar(form, id);
+}
+async function cadastrar(form: FormData, inscricao?: string): Promise<Resultado<DadosCadastro>> {
   const { supabase } = await exigirAdmin();
   const v = esquemaParticipante.safeParse(campos(form));
   if (!v.success) return falhaDeValidacao(v.error);
   const d = v.data, convite = novoConvite();
-  const { data, error } = await supabase.rpc("admin_cadastrar_participante", {
+  const { data, error } = await supabase.rpc(inscricao ? "admin_aprovar_inscricao" : "admin_cadastrar_participante", {
+    ...(inscricao && { p_inscricao_id: inscricao }),
     p_nome: d.nome, p_telefone: d.telefone, p_endereco: d.endereco, p_nome_pai: d.nome_pai, p_nome_mae: d.nome_mae,
     p_data_nascimento: d.data_nascimento, p_convite_id: convite.id, p_token_hash: convite.hash,
   }).single<{ participante_id: string; primeiro_numero: number; ultimo_numero: number; convite_expira_em: string }>();
@@ -32,6 +40,14 @@ export async function cadastrarParticipante(_: Resultado<DadosCadastro> | null, 
       expiraEm: data.convite_expira_em, primeiro: data.primeiro_numero, ultimo: data.ultimo_numero,
     },
   };
+}
+
+export async function recusarInscricao(id: string): Promise<Resultado> {
+  const { supabase } = await exigirAdmin();
+  const { error } = await supabase.rpc("admin_recusar_inscricao", { p_inscricao_id: id });
+  if (error) return falhaDoBanco(error);
+  atualizar();
+  return { ok: true, mensagem: "Inscrição recusada." };
 }
 
 export async function editarParticipante(id: string, _: Resultado | null, form: FormData): Promise<Resultado> {

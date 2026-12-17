@@ -37,17 +37,17 @@ export default async function Inicio() {
       </header>
 
       <main className="pb-12">
-        {/* A arte é o fundo. Em telas largas ela desliza 17% para a esquerda, para o acesso não cobrir
+        {/* No celular e no tablet a arte vem inteira, acima do acesso. Em telas largas ela é o fundo e desliza 17% para a esquerda, para o acesso não cobrir
             o logo nem as frases; uma cópia espelhada continua o desenho na sobra da direita. */}
         <div className="relative isolate overflow-hidden xl:flex xl:min-h-[50vw] xl:items-center xl:justify-end">
           <picture>
             <source media="(max-width: 639px)" srcSet="/arte/banner-celular.webp" width={1280} height={1008} />
             <img src="/arte/banner.webp" width={1920} height={1080} fetchPriority="high"
-              className="absolute left-0 top-0 -z-10 h-auto w-full xl:-left-[17%] xl:h-full xl:object-cover"
+              className="h-auto w-full xl:absolute xl:-left-[17%] xl:top-0 xl:-z-10 xl:h-full xl:object-cover"
               alt="Arte do Retiro UM: barraca laranja entre pinheiros, fogueira, girassóis e bordados de acampamento. Em fevereiro." />
           </picture>
           <div aria-hidden className="absolute left-[83%] top-0 -z-10 hidden h-full w-full -scale-x-100 bg-[url(/arte/banner.webp)] bg-cover bg-center xl:block" />
-          <div className="px-4 pb-6 pt-[52vw] sm:pt-[37vw] xl:w-[34%] xl:py-8">
+          <div className="px-4 py-6 xl:w-[34%] xl:py-8">
           <section id="entrar" aria-labelledby="acesso" className="selo mx-auto max-w-md xl:max-w-[26rem]"><div className="px-2 py-3 sm:px-4">
             <h2 id="acesso" className="mb-4 text-2xl">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Acesso dos participantes"}</h2>
             {perfil ? <Link href="/central" className="botao botao-principal w-full">Abrir minha central</Link> : <>

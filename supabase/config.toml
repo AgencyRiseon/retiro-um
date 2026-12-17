@@ -1,0 +1,19 @@
+# Usado pelo Supabase CLI no desenvolvimento local (supabase start).
+project_id = "retiro-um"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/confirmar"]
+enable_signup = false
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+
+[auth.email.template.recovery]
+subject = "Crie uma nova senha no RETiro UM"
+content_path = "./supabase/templates/recovery.html"

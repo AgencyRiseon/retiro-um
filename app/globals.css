@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-papel: #fffbf0;
+  --color-bege: #f3e6c9;
+  --color-kraft: #dfc797;
+  --color-marrom: #3a2114;
+  --color-terra: #76543d;
+  --color-laranja: #c8471a;
+  --color-brasa: #a33511;
+  --color-amarelo: #f6b12c;
+  --color-sol: #fbd46d;
+  --color-vermelho: #9e1b1b;
+  --color-mata: #1f5b38;
+  --color-folha: #e3edd9;
+  --font-titulo: "Graduate", "Rockwell", serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bege text-marrom font-sans antialiased; }
+  h1, h2, h3 { font-family: var(--font-titulo); text-wrap: balance; }
+  h1 { @apply text-2xl sm:text-3xl leading-tight; }
+  h2 { @apply text-lg leading-snug; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-mata); outline-offset: 2px; border-radius: 4px; }
+  dialog { @apply m-auto; }
+  dialog::backdrop { background: rgb(58 33 20 / 0.6); }
+}
+
+@layer components {
+  /* Borda de selo postal, tirada da moldura da arte do retiro. */
+  .selo {
+    --r: 8px;
+    background: var(--color-papel);
+    padding: calc(var(--r) * 2.5);
+    mask:
+      radial-gradient(50% 50%, #0000 66%, #000 67%) round var(--r) var(--r) / calc(2 * var(--r)) calc(2 * var(--r)),
+      conic-gradient(#000 0 0) no-repeat 50% / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r));
+  }
+  .painel { @apply bg-papel border border-kraft rounded-lg; }
+  /* As tabelas se adaptam à largura do painel, não à da tela (o menu lateral ocupa parte dela). */
+  .painel:has(> .tabela, > div > .tabela) { container-type: inline-size; }
+
+  .botao {
+    @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md font-semibold text-sm leading-tight whitespace-nowrap transition-colors
+      disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .botao-principal { @apply bg-laranja text-white hover:bg-brasa; }
+  .botao-secundario { @apply bg-papel border border-terra/60 text-marrom hover:bg-bege; }
+  .botao-perigo { @apply bg-vermelho text-white hover:bg-marrom; }
+  .botao-whatsapp { @apply bg-mata text-white hover:bg-marrom; }
+  .botao-mini { @apply min-h-9 px-3; }
+
+  .campo {
+    @apply w-full min-h-11 rounded-md border border-terra/60 bg-white px-3 py-2 text-base text-marrom placeholder:text-terra/70;
+    &[aria-invalid="true"] { @apply border-vermelho border-2; }
+  }
+  .rotulo { @apply block text-sm font-semibold mb-1; }
+  .link { @apply font-semibold text-brasa underline underline-offset-2 hover:text-marrom; }
+
+  .etiqueta { @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
+  .etiqueta-ok { @apply bg-folha text-mata; }
+  .etiqueta-espera { @apply bg-sol/60 text-marrom; }
+  .etiqueta-alerta { @apply bg-vermelho/10 text-vermelho; }
+  .etiqueta-vendido { @apply bg-laranja text-white; }
+
+  /* No celular cada linha vira um bloco; o rótulo vem de data-rotulo. */
+  .tabela { @apply w-full text-sm;
+    & th { @apply text-left font-semibold text-terra px-3 py-2 border-b border-kraft whitespace-nowrap; }
+    & td { @apply px-3 py-2.5 border-b border-kraft/60 align-middle; }
+    & tbody tr:last-child td { @apply border-b-0; }
+    & tbody tr:hover { @apply bg-bege/40; }
+  }
+  @container (max-width: 46rem) {
+    .tabela thead { @apply sr-only; }
+    .tabela, .tabela tbody { display: block; }
+    .tabela tr { @apply block border-b border-kraft px-4 py-3; }
+    .tabela tbody tr:last-child { @apply border-b-0; }
+    .tabela td { @apply flex justify-between gap-4 border-0 px-0 py-1 text-right; overflow-wrap: anywhere; }
+    .tabela td:empty, .tabela .barra { display: none; }
+    .tabela td::before { content: attr(data-rotulo); @apply text-terra text-left shrink-0; }
+    .tabela td.titulo { @apply text-left text-base font-semibold justify-start; }
+    .tabela td.titulo::before, .tabela td.acoes::before { content: none; }
+    .tabela td.acoes { @apply justify-start flex-wrap pt-2; }
+  }
+  @container (max-width: 72rem) {
+    .tabela-larga .barra { display: none; }
+    .tabela-larga :is(th, td) { @apply px-2; }
+  }
+  @container (max-width: 60rem) {
+    .tabela-larga thead { @apply sr-only; }
+    .tabela-larga, .tabela-larga tbody { display: block; }
+    .tabela-larga tr { @apply block border-b border-kraft px-4 py-3; }
+    .tabela-larga tbody tr:last-child { @apply border-b-0; }
+    .tabela-larga td { @apply flex justify-between gap-4 border-0 px-0 py-1 text-right; overflow-wrap: anywhere; }
+    .tabela-larga td:empty, .tabela-larga .barra { display: none; }
+    .tabela-larga td::before { content: attr(data-rotulo); @apply text-terra text-left shrink-0; }
+    .tabela-larga td.titulo { @apply text-left text-base font-semibold justify-start; }
+    .tabela-larga td.titulo::before, .tabela-larga td.acoes::before { content: none; }
+    .tabela-larga td.acoes { @apply justify-start flex-wrap pt-2; }
+  }
+
+  /* Cartela: cada número é um selo destacável. */
+  .cartela { @apply grid grid-cols-5 sm:grid-cols-7 lg:grid-cols-10 gap-1.5 sm:gap-2; }
+  .bilhete {
+    @apply relative flex flex-col items-center justify-center min-h-14 rounded border-2 border-dashed transition-transform;
+    font-family: var(--font-titulo); font-size: 1rem;
+  }
+  .bilhete-livre { @apply bg-folha border-mata/50 text-mata hover:border-mata active:scale-95; }
+  .bilhete-vendido { @apply bg-laranja border-laranja border-solid text-white; }
+  .bilhete small { @apply font-sans text-[0.6875rem] leading-none mt-1 max-w-full truncate px-1; }
+  .bilhete-novo { animation: carimbo 420ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+  @keyframes carimbo { from { transform: scale(1.6) rotate(-8deg); opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

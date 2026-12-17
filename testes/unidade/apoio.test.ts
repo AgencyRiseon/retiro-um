@@ -1,5 +1,5 @@
 import readXlsxFile from "read-excel-file/node";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { termoBusca } from "@/lib/busca";
 import { formatoValido, hashDoToken, linkDoConvite, novoConvite } from "@/lib/convite";
 import { linkWhatsApp, numero4, telefone } from "@/lib/formato";
@@ -18,6 +18,15 @@ describe("planilha", () => {
   });
 });
 describe("convite", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("sem CONVITE_SEGREDO, usa um segredo derivado da chave secreta", () => {
+    vi.stubEnv("CONVITE_SEGREDO", "");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "chave-a");
+    const c = novoConvite();
+    expect(linkDoConvite(c.id, c.hash)).toBe(c.link);
+    vi.stubEnv("SUPABASE_SECRET_KEY", "chave-b");
+    expect(linkDoConvite(c.id, c.hash)).toBeNull();
+  });
   it("cada token é diferente, tem 256 bits e pode ser recalculado só com o segredo", () => {
     const a = novoConvite(), b = novoConvite();
     const token = a.link.split("/").pop()!;

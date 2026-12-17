@@ -21,7 +21,11 @@ export function useEnvio<T>(acao: (anterior: null, form: FormData) => Promise<Re
     } catch (erro) {
       // redirect() do servidor: o Next já está navegando. Mantém o botão ocupado até trocar de página.
       if (erro && typeof erro === "object" && "digest" in erro && String(erro.digest).startsWith("NEXT_REDIRECT")) return;
-      r = { ok: false, mensagem: "Sem conexão com o servidor. Confira a internet e tente de novo." };
+      // Com digest, o servidor respondeu e falhou; sem ele, o pedido nem chegou.
+      const doServidor = Boolean(erro && typeof erro === "object" && "digest" in erro);
+      r = { ok: false, mensagem: doServidor
+        ? "Ocorreu um erro no sistema. Atualize a página e confira antes de tentar de novo."
+        : "Sem conexão com o servidor. Confira a internet e tente de novo." };
     }
     if (!r) return;
     setEnviando(false);

@@ -24,7 +24,7 @@ Você precisa de Node.js 22 ou mais novo e de um projeto Supabase só para o RET
    ```
    O comando pede nome, e-mail e senha. Não existe tela pública para criar administrador.
 
-`CONVITE_SEGREDO` gera os links de convite. Se trocar o valor, os links já enviados continuam funcionando, mas não dá para copiá-los de novo: gere novos convites.
+`CONVITE_SEGREDO` gera os links de convite e é opcional: sem ele, o segredo é derivado de `SUPABASE_SECRET_KEY`. Se trocar o valor (ou a chave, quando derivado), os links já enviados continuam funcionando, mas não dá para copiá-los de novo: gere novos convites.
 
 ## Comandos
 

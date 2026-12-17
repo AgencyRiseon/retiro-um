@@ -7,6 +7,12 @@ import { obterPerfil } from "@/lib/sessao";
 import { clienteUsuario } from "@/lib/supabase/servidor";
 
 export const dynamic = "force-dynamic";
+/** Usada enquanto o campo de apresentação estiver vazio em Configurações. */
+const APRESENTACAO = `Neste Carnaval, vamos deixar a rotina de lado e viver algo extraordinário! Serão três dias em um sítio, longe das distrações, para fortalecer amizades, compartilhar momentos inesquecíveis e, acima de tudo, buscar juntos a presença de Deus.
+
+Teremos cultos, teatro, gincanas, momentos ao redor da fogueira, muita diversão e, no domingo, uma cápsula do tempo para marcar tudo o que viveremos juntos.
+
+Mais do que um retiro, serão dias de comunhão, alegria, fé e experiências que queremos levar para a vida toda. Prepare o coração, porque Deus ainda tem muito para fazer! ❤️‍🔥`;
 type Info = { apresentacao: string; data_texto: string; local_texto: string; contato_texto: string; modo: string };
 
 async function lerInfo(): Promise<Info | null> {
@@ -64,9 +70,9 @@ export default async function Inicio() {
 
         <section className="mx-auto mt-10 grid max-w-7xl gap-8 px-4 md:grid-cols-[1.5fr_1fr] md:gap-14">
           <div>
-            <h1 className="text-3xl sm:text-4xl">Barraca, fogueira e um só encontro</h1>
+            <h1 className="text-3xl sm:text-4xl">TRÊS DIAS. UMA EXPERIÊNCIA. UM ENCONTRO QUE TRANSFORMA! 🔥</h1>
             <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">
-              {info?.apresentacao || "O RETiro UM acontece em fevereiro. Cada participante cadastrado pela organização recebe uma cartela com 70 números e acompanha por aqui o seu progresso."}
+              {info?.apresentacao || APRESENTACAO}
             </p>
           </div>
           <dl className="grid content-start gap-5">

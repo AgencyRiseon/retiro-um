@@ -30,7 +30,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
   return (
     <>
       <h1 className="mb-5">Vendas</h1>
-      <Filtros base="/admin/vendas" ativo={filtrado}>
+      <Filtros base="/adm/vendas" ativo={filtrado}>
         <Texto nome="q" rotulo="Número, nome, telefone ou e-mail" valor={q} />
         <Escolha nome="participante" rotulo="Participante" valor={participante} opcoes={opcoes} />
         <Escolha nome="situacao" rotulo="Situação" todos="Todas" valor={situacao} opcoes={[["ativa", "Ativas"], ["cancelada", "Canceladas"]]} />
@@ -38,7 +38,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
       </Filtros>
       <div className="painel">
         {!linhas?.length ? (filtrado
-          ? <Vazio titulo="Nenhuma venda com esses filtros"><Link className="link" href="/admin/vendas">Limpar filtros</Link></Vazio>
+          ? <Vazio titulo="Nenhuma venda com esses filtros"><Link className="link" href="/adm/vendas">Limpar filtros</Link></Vazio>
           : <Vazio titulo="Nenhuma venda registrada">As vendas aparecem aqui quando os participantes registram compradores.</Vazio>
         ) : <>
           <div className="overflow-x-auto">
@@ -48,7 +48,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
                 {linhas.map((v) => (
                   <tr key={v.id}>
                     <td className="titulo"><span className="font-titulo">{numero4(v.numero)}</span></td>
-                    <td data-rotulo="Participante"><Link className="hover:underline" href={`/admin/participantes/${v.participante_id}`}>{v.participante}</Link></td>
+                    <td data-rotulo="Participante"><Link className="hover:underline" href={`/adm/participantes/${v.participante_id}`}>{v.participante}</Link></td>
                     <td data-rotulo="Comprador">{v.comprador}</td>
                     <td data-rotulo="Telefone" className="whitespace-nowrap">{telefone(v.telefone)}</td>
                     <td data-rotulo="E-mail">{v.email}</td>
@@ -65,7 +65,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
               </tbody>
             </table>
           </div>
-          <Paginacao base="/admin/vendas" params={p} pagina={pag} total={count ?? 0} />
+          <Paginacao base="/adm/vendas" params={p} pagina={pag} total={count ?? 0} />
         </>}
       </div>
     </>

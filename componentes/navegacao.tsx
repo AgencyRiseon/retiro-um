@@ -22,9 +22,9 @@ export function AbasCentral() {
 }
 
 const ADMIN = [
-  ["/admin", "Dashboard", ChartColumn], ["/admin/participantes", "Participantes", Users], ["/admin/numeros", "Números", Grid3x3],
-  ["/admin/vendas", "Vendas", ReceiptText], ["/admin/compradores", "Compradores", ShoppingBag],
-  ["/admin/relatorios", "Relatórios", FileSpreadsheet], ["/admin/configuracoes", "Configurações", Settings],
+  ["/adm", "Dashboard", ChartColumn], ["/adm/participantes", "Participantes", Users], ["/adm/numeros", "Números", Grid3x3],
+  ["/adm/vendas", "Vendas", ReceiptText], ["/adm/compradores", "Compradores", ShoppingBag],
+  ["/adm/relatorios", "Relatórios", FileSpreadsheet], ["/adm/configuracoes", "Configurações", Settings],
 ] as const;
 
 export function MenuAdmin({ logo, rodape }: { logo: React.ReactNode; rodape: React.ReactNode }) {
@@ -41,7 +41,7 @@ export function MenuAdmin({ logo, rodape }: { logo: React.ReactNode; rodape: Rea
       <div id="menu-admin" className={`${aberto ? "block" : "hidden"} md:flex md:flex-1 md:flex-col`}>
         <nav aria-label="Administração" className="grid gap-1 px-3">
           {ADMIN.map(([href, rotulo, Icone]) => {
-            const ativo = href === "/admin" ? aqui === href : aqui.startsWith(href);
+            const ativo = href === "/adm" ? aqui === href : aqui.startsWith(href);
             return (
               <Link key={href} href={href} onClick={() => setAberto(false)} aria-current={ativo ? "page" : undefined}
                 className={`flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-semibold ${ativo ? "bg-sol text-marrom" : "hover:bg-white/10"}`}>

@@ -90,7 +90,7 @@ export function ColunasParticipantes({ linhas }: { linhas: Linha[] }) {
           <div className="overflow-x-auto pb-1">
             <div className="flex w-max min-w-full">
               {linhas.map((p) => (
-                <Link key={p.id} href={`/admin/participantes/${p.id}`} title={`${p.nome}: ${p.vendidos} de ${p.total}`} aria-label={`${p.nome}: ${p.vendidos} de ${p.total} vendidos`} className="group w-14 shrink-0">
+                <Link key={p.id} href={`/adm/participantes/${p.id}`} title={`${p.nome}: ${p.vendidos} de ${p.total}`} aria-label={`${p.nome}: ${p.vendidos} de ${p.total} vendidos`} className="group w-14 shrink-0">
                   <span className="flex h-80 items-end justify-center border-b border-terra/50">
                     <span className="w-6 rounded-t bg-laranja group-hover:bg-brasa" style={{ height: `${(100 * p.vendidos) / p.total}%` }} />
                   </span>
@@ -116,7 +116,7 @@ export function Ranking({ linhas }: { linhas: Linha[] }) {
         {ordem.slice(0, 10).map((p) => (
           <li key={p.id} className="grid grid-cols-[2rem_1fr_2.5rem] items-center gap-x-2 text-sm">
             <span className="font-bold tabular-nums text-terra">{1 + ordem.filter((o) => o.vendidos > p.vendidos).length}º</span>
-            <Link href={`/admin/participantes/${p.id}`} className="min-w-0 hover:underline">
+            <Link href={`/adm/participantes/${p.id}`} className="min-w-0 hover:underline">
               <span className="block truncate">{p.nome}</span>
               <span className="mt-1 block h-2 rounded-r bg-laranja" style={{ width: `${(100 * p.vendidos) / p.total}%` }} />
             </Link>
@@ -124,7 +124,7 @@ export function Ranking({ linhas }: { linhas: Linha[] }) {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-sm"><Link className="link" href="/admin/relatorios?tipo=ranking">Ver ranking completo</Link></p>
+      <p className="mt-4 text-sm"><Link className="link" href="/adm/relatorios?tipo=ranking">Ver ranking completo</Link></p>
     </figure>
   );
 }

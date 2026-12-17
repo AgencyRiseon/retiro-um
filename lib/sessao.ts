@@ -35,7 +35,7 @@ export type MeuResumo = {
 export async function exigirParticipante() {
   const perfil = await obterPerfil();
   if (!perfil) redirect("/entrar");
-  if (perfil.papel === "admin") redirect("/admin");
+  if (perfil.papel === "admin") redirect("/adm");
   const supabase = await clienteUsuario();
   const { data, error } = await supabase
     .from("vw_participantes")

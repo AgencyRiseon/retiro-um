@@ -60,7 +60,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
                 <td data-rotulo="Ação">{ACOES[r.acao] ?? r.acao}</td><td data-rotulo="Detalhes">{descrever(r)}</td>
               </tr>))}</tbody>
           </table>
-          <Paginacao base="/admin/configuracoes" params={p} pagina={pag} total={auditoria.count ?? 0} />
+          <Paginacao base="/adm/configuracoes" params={p} pagina={pag} total={auditoria.count ?? 0} />
         </> : <p className="px-5 pb-5 text-terra">Nenhuma ação registrada.</p>}
       </section>
     </>

@@ -15,8 +15,8 @@ export function AcoesParticipante({ id, nome, situacao, ativada, compacto }: { i
   const tam = compacto ? "botao-mini xl:!px-2" : "";
   return (
     <div className={`flex gap-1 ${compacto ? "flex-wrap xl:flex-nowrap" : "flex-wrap"}`}>
-      {compacto && <Link href={`/admin/participantes/${id}`} className={`botao botao-secundario ${tam}`} title={`Ver detalhes de ${nome}`}><Eye size={16} aria-hidden /><span className="xl:sr-only">Detalhes</span></Link>}
-      <Link href={`/admin/participantes/${id}/editar`} className={`botao botao-secundario ${tam}`} title={`Editar ${nome}`}><Pencil size={16} aria-hidden /><span className={compacto ? "xl:sr-only" : ""}>Editar</span></Link>
+      {compacto && <Link href={`/adm/participantes/${id}`} className={`botao botao-secundario ${tam}`} title={`Ver detalhes de ${nome}`}><Eye size={16} aria-hidden /><span className="xl:sr-only">Detalhes</span></Link>}
+      <Link href={`/adm/participantes/${id}/editar`} className={`botao botao-secundario ${tam}`} title={`Editar ${nome}`}><Pencil size={16} aria-hidden /><span className={compacto ? "xl:sr-only" : ""}>Editar</span></Link>
       {!ativada && !bloqueado && <BotaoConvite id={id} className={tam} compacto={compacto} />}
       <BotaoConfirmar className={`botao-secundario ${tam}`} perigo={!bloqueado}
         rotulo={<>{bloqueado ? <LockOpen size={16} aria-hidden /> : <Lock size={16} aria-hidden />}<span className={compacto ? "xl:sr-only" : ""}>{bloqueado ? "Reativar" : "Bloquear"}</span></>}

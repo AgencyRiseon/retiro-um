@@ -13,7 +13,7 @@ const AVISOS: Record<string, string> = {
 
 export default async function Pagina({ searchParams }: { searchParams: Promise<Parametros> }) {
   const perfil = await obterPerfil();
-  if (perfil) redirect(perfil.papel === "admin" ? "/admin" : "/central");
+  if (perfil) redirect(perfil.papel === "admin" ? "/adm" : "/central");
   const aviso = AVISOS[um(await searchParams, "aviso")];
   return (
     <Quadro titulo="Entrar">

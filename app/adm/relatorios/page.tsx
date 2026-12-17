@@ -24,7 +24,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
       <div className="grid items-start gap-4 lg:grid-cols-[16rem_1fr]">
         <nav aria-label="Tipos de relatório" className="painel grid p-2">
           {TIPOS.map((t) => (
-            <Link key={t} href={`/admin/relatorios?tipo=${t}`} aria-current={t === tipo ? "page" : undefined}
+            <Link key={t} href={`/adm/relatorios?tipo=${t}`} aria-current={t === tipo ? "page" : undefined}
               className={`flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold ${t === tipo ? "bg-sol" : "hover:bg-bege"}`}>{RELATORIOS[t].titulo}</Link>
           ))}
         </nav>
@@ -32,15 +32,15 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
           <div className="border-b border-kraft p-4">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl">{def.titulo}</h2>
-              {r.linhas.length > 0 && <a className="botao botao-whatsapp" href={`/admin/relatorios/${tipo}/exportar${filtros.size ? `?${filtros}` : ""}`} download><Download size={18} aria-hidden />Exportar para Excel</a>}
+              {r.linhas.length > 0 && <a className="botao botao-whatsapp" href={`/adm/relatorios/${tipo}/exportar${filtros.size ? `?${filtros}` : ""}`} download><Download size={18} aria-hidden />Exportar para Excel</a>}
             </div>
-            <form key={tipo} action="/admin/relatorios" className="flex flex-wrap items-end gap-3">
+            <form key={tipo} action="/adm/relatorios" className="flex flex-wrap items-end gap-3">
               <input type="hidden" name="tipo" value={tipo} />
               <Escolha nome="participante" rotulo="Participante" valor={f.participante} opcoes={opcoes} />
               <Escolha nome="situacao" rotulo="Situação da conta" todos="Todas" valor={f.situacao} opcoes={Object.entries(SITUACOES)} />
               {def.periodo && <Periodo de={f.de} ate={f.ate} />}
               <button className="botao botao-principal">Filtrar</button>
-              {filtros.size > 0 && <Link className="link self-center text-sm" href={`/admin/relatorios?tipo=${tipo}`}>Limpar filtros</Link>}
+              {filtros.size > 0 && <Link className="link self-center text-sm" href={`/adm/relatorios?tipo=${tipo}`}>Limpar filtros</Link>}
             </form>
           </div>
           {r.linhas.length === 0 ? <Vazio titulo="Nada para mostrar neste relatório">{filtros.size > 0 ? "Mude os filtros para ver outros registros." : "Os dados aparecem conforme a campanha avança."}</Vazio> : <>

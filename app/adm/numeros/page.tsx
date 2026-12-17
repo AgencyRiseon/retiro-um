@@ -25,7 +25,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
   return (
     <>
       <h1 className="mb-5">Números</h1>
-      <Filtros base="/admin/numeros" ativo={filtrado}>
+      <Filtros base="/adm/numeros" ativo={filtrado}>
         <Texto nome="numero" rotulo="Número" valor={digitado} dica="Ex.: 0071" />
         <Escolha nome="participante" rotulo="Participante responsável" valor={participante} opcoes={opcoes} />
         <Escolha nome="status" rotulo="Situação" valor={status} opcoes={[["disponivel", "Disponível"], ["vendido", "Vendido"]]} />
@@ -33,14 +33,14 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
       {digitado && numero === null && <p role="alert" className="mb-4 font-semibold text-vermelho">Digite só algarismos no campo Número.</p>}
       <div className="painel">
         {!linhas?.length ? (filtrado
-          ? <Vazio titulo="Nenhum número com esses filtros"><Link className="link" href="/admin/numeros">Limpar filtros</Link></Vazio>
+          ? <Vazio titulo="Nenhum número com esses filtros"><Link className="link" href="/adm/numeros">Limpar filtros</Link></Vazio>
           : <Vazio titulo="Nenhum número distribuído">Os números são criados quando você cadastra um participante.</Vazio>
         ) : <>
           <table className="tabela">
             <thead><tr><th>Número</th><th>Participante responsável</th><th>Situação</th><th>Comprador</th><th>Data da venda</th><th><span className="sr-only">Ações</span></th></tr></thead>
             <tbody>{linhas.map((n) => <LinhaDeNumero key={n.numero} n={n} abrir={ver === n.numero} />)}</tbody>
           </table>
-          <Paginacao base="/admin/numeros" params={p} pagina={pag} total={count ?? 0} />
+          <Paginacao base="/adm/numeros" params={p} pagina={pag} total={count ?? 0} />
         </>}
       </div>
     </>

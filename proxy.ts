@@ -37,4 +37,4 @@ function irParaEntrar(request: NextRequest, resposta: NextResponse) {
   return r;
 }
 
-export const config = { matcher: ["/admin/:path*", "/central/:path*"] };
+export const config = { matcher: ["/adm/:path*", "/central/:path*"] };

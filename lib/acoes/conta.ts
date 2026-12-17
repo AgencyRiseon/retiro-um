@@ -26,7 +26,7 @@ export async function entrar(_: Resultado | null, form: FormData): Promise<Resul
     await supabase.auth.signOut({ scope: "local" });
     return { ok: false, mensagem: "Esta conta não tem acesso ao sistema. Fale com a organização." };
   }
-  redirect(perfil.papel === "admin" ? "/admin" : "/central");
+  redirect(perfil.papel === "admin" ? "/adm" : "/central");
 }
 
 export async function sair() {

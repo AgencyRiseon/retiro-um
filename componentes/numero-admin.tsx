@@ -12,7 +12,7 @@ export function LinhaDeNumero({ n, abrir }: { n: LinhaNumero; abrir: boolean }) 
   const vendido = n.status === "vendido";
   const situacao = vendido ? <span className="etiqueta etiqueta-vendido">Vendido</span> : <span className="etiqueta etiqueta-ok">Disponível</span>;
   const campos: [string, React.ReactNode][] = [
-    ["Participante responsável", <Link key="p" className="link" href={`/admin/participantes/${n.participante_id}`}>{n.participante}</Link>],
+    ["Participante responsável", <Link key="p" className="link" href={`/adm/participantes/${n.participante_id}`}>{n.participante}</Link>],
     ["Situação", situacao],
     ...(vendido ? [["Comprador", n.comprador], ["Telefone", telefone(n.telefone!)], ["E-mail", n.email], ["Data da venda", dataHora(n.vendida_em!)]] as [string, React.ReactNode][] : []),
   ];

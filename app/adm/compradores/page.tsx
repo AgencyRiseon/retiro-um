@@ -20,10 +20,10 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
   return (
     <>
       <h1 className="mb-5">Compradores</h1>
-      <Filtros base="/admin/compradores" ativo={Boolean(q)}><Texto nome="q" rotulo="Nome, telefone ou e-mail" valor={q} /></Filtros>
+      <Filtros base="/adm/compradores" ativo={Boolean(q)}><Texto nome="q" rotulo="Nome, telefone ou e-mail" valor={q} /></Filtros>
       <div className="painel">
         {!linhas?.length ? (q
-          ? <Vazio titulo="Nenhum comprador encontrado"><Link className="link" href="/admin/compradores">Limpar busca</Link></Vazio>
+          ? <Vazio titulo="Nenhum comprador encontrado"><Link className="link" href="/adm/compradores">Limpar busca</Link></Vazio>
           : <Vazio titulo="Nenhum comprador registrado">Os compradores são registrados pelos participantes, na central de cada um.</Vazio>
         ) : <>
           <table className="tabela">
@@ -35,13 +35,13 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
                   <td data-rotulo="Telefone" className="whitespace-nowrap">{telefone(l.telefone)}</td>
                   <td data-rotulo="E-mail">{l.email}</td>
                   <td data-rotulo="Números" className="tabular-nums">{l.numeros.map(numero4).join(", ")}</td>
-                  <td data-rotulo="Registrado por"><Link className="hover:underline" href={`/admin/participantes/${l.participante_id}`}>{l.participante}</Link></td>
+                  <td data-rotulo="Registrado por"><Link className="hover:underline" href={`/adm/participantes/${l.participante_id}`}>{l.participante}</Link></td>
                   <td data-rotulo="Última compra" className="whitespace-nowrap tabular-nums">{dataHora(l.ultima_compra)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <Paginacao base="/admin/compradores" params={p} pagina={pag} total={count ?? 0} />
+          <Paginacao base="/adm/compradores" params={p} pagina={pag} total={count ?? 0} />
         </>}
       </div>
     </>

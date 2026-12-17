@@ -33,7 +33,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
   ];
   return (
     <>
-      <p className="mb-2 text-sm"><Link className="link" href="/admin/participantes">Participantes</Link></p>
+      <p className="mb-2 text-sm"><Link className="link" href="/adm/participantes">Participantes</Link></p>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <h1 className="flex flex-wrap items-center gap-3">{p.nome}<span className="font-sans text-base"><EtiquetaSituacao situacao={p.situacao} /></span></h1>
         <AcoesParticipante id={p.id} nome={p.nome} situacao={p.situacao} ativada={Boolean(p.ativado_em)} />
@@ -52,13 +52,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           <ul className="grid grid-cols-5 gap-1.5 sm:grid-cols-7 xl:grid-cols-10">
             {numeros.data!.map((n) => (
               <li key={n.numero}>
-                <Link href={`/admin/numeros?numero=${n.numero}&ver=${n.numero}`} title={n.comprador ?? "Disponível"}
+                <Link href={`/adm/numeros?numero=${n.numero}&ver=${n.numero}`} title={n.comprador ?? "Disponível"}
                   aria-label={`Número ${numero4(n.numero)}, ${n.status === "vendido" ? `vendido para ${n.comprador}` : "disponível"}`}
                   className={`bilhete !min-h-10 !text-sm ${n.status === "vendido" ? "bilhete-vendido" : "bilhete-livre"}`}>{numero4(n.numero)}</Link>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm"><Link className="link" href={`/admin/vendas?participante=${p.id}`}>Ver vendas de {p.nome.split(" ")[0]}</Link></p>
+          <p className="mt-4 text-sm"><Link className="link" href={`/adm/vendas?participante=${p.id}`}>Ver vendas de {p.nome.split(" ")[0]}</Link></p>
         </section>
       </div>
     </>

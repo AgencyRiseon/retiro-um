@@ -36,13 +36,13 @@ export default async function Dashboard() {
       <h1 className="mb-6">Dashboard</h1>
       <div className="painel"><Vazio titulo="Nenhum participante cadastrado">
         <p className="mb-4">Os indicadores aparecem assim que o primeiro participante receber seus 70 números.</p>
-        <Link href="/admin/participantes/novo" className="botao botao-principal">Cadastrar participante</Link>
+        <Link href="/adm/participantes/novo" className="botao botao-principal">Cadastrar participante</Link>
       </Vazio></div>
     </>;
   }
   const grupos = [
-    { titulo: "Participantes", href: "/admin/participantes", itens: [["Cadastrados", i.participantes], ["Contas ativadas", i.ativadas], ["Contas pendentes", i.pendentes], ["Bloqueados", i.bloqueadas]] },
-    { titulo: "Progresso das cartelas", href: "/admin/relatorios", itens: [["Venderam os 70 números", i.concluidos], ["Ainda têm números", i.com_disponiveis], ["Sem nenhuma venda", i.sem_vendas]] },
+    { titulo: "Participantes", href: "/adm/participantes", itens: [["Cadastrados", i.participantes], ["Contas ativadas", i.ativadas], ["Contas pendentes", i.pendentes], ["Bloqueados", i.bloqueadas]] },
+    { titulo: "Progresso das cartelas", href: "/adm/relatorios", itens: [["Venderam os 70 números", i.concluidos], ["Ainda têm números", i.com_disponiveis], ["Sem nenhuma venda", i.sem_vendas]] },
   ] as const;
 
   return (

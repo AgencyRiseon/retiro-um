@@ -28,16 +28,16 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h1>Participantes</h1>
-        <Link href="/admin/participantes/novo" className="botao botao-principal"><UserPlus size={18} aria-hidden />Cadastrar participante</Link>
+        <Link href="/adm/participantes/novo" className="botao botao-principal"><UserPlus size={18} aria-hidden />Cadastrar participante</Link>
       </div>
-      <Filtros base="/admin/participantes" ativo={filtrado}>
+      <Filtros base="/adm/participantes" ativo={filtrado}>
         <Texto nome="q" rotulo="Nome ou telefone" valor={q} />
         <Escolha nome="situacao" rotulo="Situação da conta" todos="Todas" valor={situacao} opcoes={Object.entries(SITUACOES)} />
         <Escolha nome="progresso" rotulo="Progresso de vendas" valor={progresso} opcoes={Object.entries(PROGRESSOS)} />
       </Filtros>
       <div className="painel">
         {!linhas?.length ? (filtrado
-          ? <Vazio titulo="Nenhum participante com esses filtros"><Link className="link" href="/admin/participantes">Limpar filtros</Link></Vazio>
+          ? <Vazio titulo="Nenhum participante com esses filtros"><Link className="link" href="/adm/participantes">Limpar filtros</Link></Vazio>
           : <Vazio titulo="Nenhum participante cadastrado">Cada cadastro gera 70 números e um convite para a pessoa ativar a conta.</Vazio>
         ) : <>
           <div className="overflow-x-auto">
@@ -46,7 +46,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
               <tbody>
                 {linhas.map((l) => (
                   <tr key={l.id}>
-                    <td className="titulo font-semibold"><Link className="hover:underline" href={`/admin/participantes/${l.id}`}>{l.nome}</Link></td>
+                    <td className="titulo font-semibold"><Link className="hover:underline" href={`/adm/participantes/${l.id}`}>{l.nome}</Link></td>
                     <td data-rotulo="Telefone" className="whitespace-nowrap">{telefone(l.telefone)}</td>
                     <td data-rotulo="E-mail" className="min-w-32 [overflow-wrap:anywhere]">{l.email ?? <span className="text-terra">Após ativação</span>}</td>
                     <td data-rotulo="Nascimento" className="tabular-nums">{data(l.data_nascimento)}</td>
@@ -60,7 +60,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<P
               </tbody>
             </table>
           </div>
-          <Paginacao base="/admin/participantes" params={p} pagina={pag} total={count ?? 0} />
+          <Paginacao base="/adm/participantes" params={p} pagina={pag} total={count ?? 0} />
         </>}
       </div>
     </>

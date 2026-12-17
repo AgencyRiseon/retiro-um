@@ -18,7 +18,7 @@ async function lerInfo(): Promise<Info | null> {
 
 export default async function Inicio() {
   const [info, perfil] = await Promise.all([lerInfo(), obterPerfil().catch(() => null)]);
-  const destino = perfil ? (perfil.papel === "admin" ? "/admin" : "/central") : "#entrar";
+  const destino = perfil ? (perfil.papel === "admin" ? "/adm" : "/central") : "#entrar";
   const itens = [
     { rotulo: "Quando", valor: info?.data_texto || "Em fevereiro", Icone: CalendarDays },
     { rotulo: "Onde", valor: info?.local_texto, Icone: MapPin },

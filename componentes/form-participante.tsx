@@ -35,7 +35,7 @@ export function FormCadastro() {
         <PainelConvite dados={d} />
         <div className="mt-5 flex flex-wrap gap-2 border-t border-kraft pt-4">
           <button type="button" className="botao botao-secundario" onClick={limpar}>Cadastrar outro</button>
-          <Link href={`/admin/participantes/${d.participanteId}`} className="botao botao-secundario">Ver participante</Link>
+          <Link href={`/adm/participantes/${d.participanteId}`} className="botao botao-secundario">Ver participante</Link>
         </div>
       </div>
     );
@@ -54,7 +54,7 @@ export function FormEdicao({ id, dados }: { id: string; dados: DadosFicha }) {
   const avisar = useAviso();
   const router = useRouter();
   const { estado, erros, enviando, enviar } = useEnvio(editarParticipante.bind(null, id), (r) => {
-    if (r.ok) { avisar(true, r.mensagem); router.push(`/admin/participantes/${id}`); }
+    if (r.ok) { avisar(true, r.mensagem); router.push(`/adm/participantes/${id}`); }
   });
   return (
     <form onSubmit={enviar} noValidate className="painel grid max-w-2xl gap-5 p-5">
@@ -62,7 +62,7 @@ export function FormEdicao({ id, dados }: { id: string; dados: DadosFicha }) {
       <Campos erros={erros} d={dados} />
       <div className="flex gap-2">
         <BotaoEnviar ocupado={enviando}>Salvar alterações</BotaoEnviar>
-        <Link href={`/admin/participantes/${id}`} className="botao botao-secundario">Voltar sem salvar</Link>
+        <Link href={`/adm/participantes/${id}`} className="botao botao-secundario">Voltar sem salvar</Link>
       </div>
     </form>
   );

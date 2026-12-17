@@ -7,7 +7,7 @@ import { falhaDeValidacao, falhaDoBanco, type Resultado } from "@/lib/resultado"
 import { exigirAdmin } from "@/lib/sessao";
 import { esquemaConfig, esquemaLiberar, esquemaMotivo, esquemaParticipante } from "@/lib/validacao";
 
-const atualizar = () => revalidatePath("/admin", "layout");
+const atualizar = () => revalidatePath("/adm", "layout");
 const campos = (f: FormData) => Object.fromEntries(f);
 
 export type DadosConvite = { participanteId: string; nome: string; telefone: string; link: string; expiraEm: string };

@@ -70,7 +70,7 @@ export default async function Inicio() {
 
         <section className="mx-auto mt-10 grid max-w-7xl gap-8 px-4 md:grid-cols-[1.5fr_1fr] md:gap-14">
           <div>
-            <h1 className="text-3xl sm:text-4xl">TRÊS DIAS. UMA EXPERIÊNCIA. UM ENCONTRO QUE TRANSFORMA! 🔥</h1>
+            <h1 className="text-3xl font-bold sm:text-4xl">TRÊS DIAS. UMA EXPERIÊNCIA. UM ENCONTRO QUE TRANSFORMA! 🔥</h1>
             <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-relaxed">
               {info?.apresentacao || APRESENTACAO}
             </p>

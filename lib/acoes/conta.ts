@@ -10,7 +10,9 @@ import { esquemaAtivar, esquemaEmail, esquemaEntrar, esquemaNovaSenha } from "@/
 
 const campos = (f: FormData) => Object.fromEntries(f);
 
-export async function entrar(_: Resultado | null, form: FormData): Promise<Resultado> {
+export type Area = "admin" | "participante";
+
+export async function entrar(area: Area, _: Resultado | null, form: FormData): Promise<Resultado> {
   const v = esquemaEntrar.safeParse(campos(form));
   if (!v.success) return falhaDeValidacao(v.error);
   const supabase = await clienteUsuario();
@@ -26,13 +28,22 @@ export async function entrar(_: Resultado | null, form: FormData): Promise<Resul
     await supabase.auth.signOut({ scope: "local" });
     return { ok: false, mensagem: "Esta conta não tem acesso ao sistema. Fale com a organização." };
   }
-  redirect(perfil.papel === "admin" ? "/adm" : "/central");
+  if (perfil.papel !== area) {
+    await supabase.auth.signOut({ scope: "local" });
+    return { ok: false, mensagem: area === "admin"
+      ? "Esta entrada é só do administrador. Participantes entram pela página inicial."
+      : "Esta entrada é só dos participantes. Use o endereço do painel do administrador." };
+  }
+  redirect(area === "admin" ? "/adm" : "/central");
 }
 
 export async function sair() {
-  const supabase = await clienteUsuario();
-  await supabase.auth.signOut({ scope: "local" });
-  redirect("/entrar");
+  await (await clienteUsuario()).auth.signOut({ scope: "local" });
+  redirect("/");
+}
+export async function sairDoPainel() {
+  await (await clienteUsuario()).auth.signOut({ scope: "local" });
+  redirect("/adm/entrar");
 }
 
 export async function ativarConta(token: string, _: Resultado | null, form: FormData): Promise<Resultado> {
@@ -91,13 +102,14 @@ export async function salvarNovaSenha(tokenHash: string, _: Resultado | null, fo
     const { error } = await supabase.auth.verifyOtp({ type: "recovery", token_hash: tokenHash });
     if (error) return { ok: false, codigo: "LINK", mensagem: "Este link venceu ou já foi usado. Peça outro." };
   }
-  const { error } = await supabase.auth.updateUser({ password: v.data.senha });
+  const { data, error } = await supabase.auth.updateUser({ password: v.data.senha });
   if (error) {
     if (error.code === "same_password") return { ok: false, mensagem: "Confira os campos destacados.", erros: { senha: "Escolha uma senha diferente da atual." } };
     if (error.code === "weak_password") return { ok: false, mensagem: "Confira os campos destacados.", erros: { senha: "Senha fraca. Misture letras, números e símbolos." } };
     console.error("[nova senha]", error.code, error.message);
     return { ok: false, codigo: "LINK", mensagem: "Este link venceu ou já foi usado. Peça outro." };
   }
+  const { data: perfil } = await supabase.from("perfis").select("papel").eq("id", data.user.id).maybeSingle();
   await supabase.auth.signOut({ scope: "global" });
-  redirect("/entrar?aviso=senha");
+  redirect(perfil?.papel === "admin" ? "/adm/entrar?aviso=senha" : "/entrar?aviso=senha");
 }

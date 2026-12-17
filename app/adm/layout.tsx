@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LogOut } from "lucide-react";
 import { FaixaModo, Logo } from "@/componentes/basicos";
 import { MenuAdmin } from "@/componentes/navegacao";
-import { sair } from "@/lib/acoes/conta";
+import { sairDoPainel } from "@/lib/acoes/conta";
 import { exigirAdmin } from "@/lib/sessao";
 
 export const metadata: Metadata = { title: { default: "Painel", template: "%s | Painel RETiro UM" }, robots: { index: false } };
@@ -19,7 +19,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <div className="md:flex">
       <MenuAdmin inscricoes={count ?? 0} logo={<Logo largura={140} className="w-28 md:w-40 h-auto" />} rodape={
-        <form action={sair} className="border-t border-white/20 pt-3">
+        <form action={sairDoPainel} className="border-t border-white/20 pt-3">
           <p className="truncate px-3 pb-1 text-sm text-kraft">{perfil.nome}</p>
           <button className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-semibold hover:bg-white/10"><LogOut size={18} aria-hidden />Sair</button>
         </form>} />

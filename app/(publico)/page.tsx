@@ -17,8 +17,9 @@ async function lerInfo(): Promise<Info | null> {
 }
 
 export default async function Inicio() {
-  const [info, perfil] = await Promise.all([lerInfo(), obterPerfil().catch(() => null)]);
-  const destino = perfil ? (perfil.papel === "admin" ? "/adm" : "/central") : "#entrar";
+  const [info, conta] = await Promise.all([lerInfo(), obterPerfil().catch(() => null)]);
+  // Página dos participantes: quem está logado como administrador a vê como visitante.
+  const perfil = conta?.papel === "participante" ? conta : null;
   const itens = [
     { rotulo: "Quando", valor: info?.data_texto || "Em fevereiro", Icone: CalendarDays },
     { rotulo: "Onde", valor: info?.local_texto, Icone: MapPin },
@@ -31,7 +32,7 @@ export default async function Inicio() {
       <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
         <Logo largura={120} />
         {perfil
-          ? <Link href={destino} className="botao botao-principal">Abrir meu painel</Link>
+          ? <Link href="/central" className="botao botao-principal">Abrir minha central</Link>
           : <Link href="/inscricao" className="botao botao-principal">Fazer inscrição</Link>}
       </header>
 
@@ -39,8 +40,8 @@ export default async function Inicio() {
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_26rem] lg:gap-8">
           <section id="entrar" aria-labelledby="acesso" className="selo lg:order-2"><div className="px-2 py-3 sm:px-4">
             <h2 id="acesso" className="mb-4 text-2xl">{perfil ? `Olá, ${perfil.nome.split(" ")[0]}` : "Acesso dos participantes"}</h2>
-            {perfil ? <Link href={destino} className="botao botao-principal w-full">Abrir meu painel</Link> : <>
-              <FormEntrar />
+            {perfil ? <Link href="/central" className="botao botao-principal w-full">Abrir minha central</Link> : <>
+              <FormEntrar area="participante" />
               <p className="mt-3 text-sm text-terra">Primeiro acesso? Use o link de convite que a organização enviou para você.</p>
               <div className="mt-4 border-t border-kraft pt-4">
                 <p className="mb-2 font-semibold">Ainda não se inscreveu?</p>

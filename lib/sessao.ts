@@ -21,8 +21,7 @@ export const obterPerfil = cache(async (): Promise<Perfil | null> => {
 
 export async function exigirAdmin() {
   const perfil = await obterPerfil();
-  if (!perfil) redirect("/entrar");
-  if (perfil.papel !== "admin") redirect("/central");
+  if (perfil?.papel !== "admin") redirect("/adm/entrar");
   if (!perfil.ativo) redirect("/acesso-bloqueado");
   return { perfil, supabase: await clienteUsuario() };
 }
@@ -34,8 +33,7 @@ export type MeuResumo = {
 
 export async function exigirParticipante() {
   const perfil = await obterPerfil();
-  if (!perfil) redirect("/entrar");
-  if (perfil.papel === "admin") redirect("/adm");
+  if (perfil?.papel !== "participante") redirect("/entrar");
   const supabase = await clienteUsuario();
   const { data, error } = await supabase
     .from("vw_participantes")

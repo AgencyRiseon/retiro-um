@@ -29,8 +29,10 @@ export async function proxy(request: NextRequest) {
 }
 
 function irParaEntrar(request: NextRequest, resposta: NextResponse) {
+  const painel = request.nextUrl.pathname.startsWith("/adm");
+  if (request.nextUrl.pathname === "/adm/entrar") return resposta;
   const destino = request.nextUrl.clone();
-  destino.pathname = "/entrar";
+  destino.pathname = painel ? "/adm/entrar" : "/entrar";
   destino.search = "";
   const r = NextResponse.redirect(destino);
   for (const c of resposta.cookies.getAll()) r.cookies.set(c);

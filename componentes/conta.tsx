@@ -1,21 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { ativarConta, entrar, pedirNovaSenha, salvarNovaSenha } from "@/lib/acoes/conta";
+import { ativarConta, entrar, pedirNovaSenha, salvarNovaSenha, type Area } from "@/lib/acoes/conta";
 import { useEnvio } from "./envio";
 import { BotaoEnviar, Campo, ErroGeral } from "./formulario";
 
 const falha = (e: { ok: boolean; mensagem: string } | null) => (e && !e.ok ? e.mensagem : undefined);
 
-export function FormEntrar() {
-  const { estado, erros, enviando, enviar } = useEnvio(entrar);
+/** Cada área tem a sua entrada: a conta de uma não entra pela outra. */
+export function FormEntrar({ area }: { area: Area }) {
+  const { estado, erros, enviando, enviar } = useEnvio(entrar.bind(null, area));
   return (
     <form onSubmit={enviar} noValidate className="grid gap-4">
       <ErroGeral texto={falha(estado)} />
       <Campo nome="email" rotulo="E-mail" type="email" autoComplete="username" inputMode="email" erro={erros.email} />
       <Campo nome="senha" rotulo="Senha" type="password" autoComplete="current-password" erro={erros.senha} />
       <BotaoEnviar ocupado={enviando} enviando="Entrando">Entrar</BotaoEnviar>
-      <p className="text-sm"><Link className="link" href="/recuperar-senha">Esqueci minha senha</Link></p>
+      <p className="text-sm"><Link className="link" href={area === "admin" ? "/recuperar-senha?area=adm" : "/recuperar-senha"}>Esqueci minha senha</Link></p>
     </form>
   );
 }
